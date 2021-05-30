@@ -72,7 +72,7 @@ if __name__ == "__main__":
 ```
 
 ## Class decorators.
-* Pattern of class decorator:
+* Pattern of class decorator.
 ```
 class _ClassDecorator:
     def __init__(self, function):
@@ -80,5 +80,41 @@ class _ClassDecorator:
 
     def __call__(self, *args, **kwargs):  # function/method/class arguments
         # decorator logic under this
-        return self.function
+        return self.function(*args, **kwargs)
+```
+* Using with decorator parameters.
+```
+class _ClassDecorator:
+    def __init__(self, function, is_enabled=True):
+        self.function = function
+        self.is_enabled = is_enabled
+
+    def __call__(self, *args, **kwargs):
+        if self.is_enabled:
+            start = time.time()
+            result = self.function(*args, **kwargs)
+            print(f"Function took:{time.time() - start} seconds")
+            return result
+        return None
+
+
+def ClassDecorator(function=None, is_enabled=True):
+    if function:
+        return _ClassDecorator(function)
+
+    def wrapper(function_):
+        return _ClassDecorator(function_, is_enabled)
+
+    return wrapper
+
+
+@ClassDecorator(is_enabled=True)
+def random_function(n: int) -> None:
+    for i in range(n):
+        time.sleep(0.1)
+        print(i)
+
+
+if __name__ == "__main__":
+    random_function(7)
 ```
