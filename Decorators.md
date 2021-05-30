@@ -70,3 +70,5 @@ if __name__ == "__main__":
     d1 = Database(1)
     d2 = Database(2)
 ```
+
+## Class decorators.
