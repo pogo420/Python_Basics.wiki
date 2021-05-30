@@ -1,5 +1,3 @@
-# Decorators
-
 ## What is it?
 * It's a design pattern to modify the behavior of an object.
 * In Python a decorator can be a `function` or `class`.
