@@ -100,10 +100,10 @@ class _ClassDecorator:
 
 def ClassDecorator(function=None, is_enabled=True):
     if function:
-        return _ClassDecorator(function)
+        return _ClassDecorator(function)  # without parameters
 
     def wrapper(function_):
-        return _ClassDecorator(function_, is_enabled)
+        return _ClassDecorator(function_, is_enabled)  # with parameters
 
     return wrapper
 
