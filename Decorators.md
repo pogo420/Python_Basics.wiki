@@ -72,3 +72,13 @@ if __name__ == "__main__":
 ```
 
 ## Class decorators.
+* Pattern of class decorator:
+```
+class _ClassDecorator:
+    def __init__(self, function):
+        self.function = function  # function or method or class instance
+
+    def __call__(self, *args, **kwargs):  # function/method/class arguments
+        # decorator logic under this
+        return self.function
+```
