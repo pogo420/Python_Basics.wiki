@@ -7,7 +7,10 @@ Pointers
 * to change the metaclass behavior of a class, 
 ```
 class ClassName(metaclass=CustomMetaclass):
-   code
+     
+    def __new__(cls, *args, **kargs):
+        obj = super().__new__(cls, *args, **kargs)
+        return obj
 ```
 * Metaclass is powerful than decorator when we change the behavior of class/do code injection.
 * Reason: __All the class inheriting above class will have its meta class updated.__
