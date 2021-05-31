@@ -80,6 +80,8 @@ class _ClassDecorator:
 
     def __call__(self, *args, **kwargs):  # function/method/class arguments
         # decorator logic under this
+        # executed when instances are called as function, x(arg1, arg2, ...) is a shorthand for x.__call__(arg1, arg2, ...
+        # x is class instance
         return self.function(*args, **kwargs)
 ```
 * Using with decorator parameters.
@@ -89,7 +91,7 @@ class _ClassDecorator:
         self.function = function
         self.is_enabled = is_enabled
 
-    def __call__(self, *args, **kwargs):
+    def __call__(self, *args, **kwargs): 
         if self.is_enabled:
             start = time.time()
             result = self.function(*args, **kwargs)
