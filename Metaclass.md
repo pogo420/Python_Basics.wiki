@@ -11,4 +11,4 @@ class ClassName(metaclass=CustomMetaclass):
 ```
 * Metaclass is powerful than decorator when we change the behavior of class/do code injection.
 * Reason: __All the class inheriting above class will have its meta class updated.__
-
+* Perfect for applying logic to all the methods in a class, and its sub-classes.
