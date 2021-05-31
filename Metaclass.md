@@ -9,5 +9,6 @@ Pointers
 class ClassName(metaclass=CustomMetaclass):
    code
 ```
-* Metaclass is powerful than decorator when we change the behavior of class/ do code injection.
+* Metaclass is powerful than decorator when we change the behavior of class/do code injection.
 * Reason: __All the class inheriting above class will have its meta class updated.__
+
