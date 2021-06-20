@@ -27,7 +27,7 @@ class CustomJsonDecoder(JSONDecoder):
     def __init__(self, *args, **kwargs) -> None:
         super().__init__(object_hook=self.object_hook, *args, **kwargs)
 
-    def object_hook(self, obj: Dict):  # work perfectly with dictionary type
+    def object_hook(self, obj: Dict):  # work perfectly with dictionary type/ dict wrapped in string.
         if "object_type" in obj:
             return Person(obj.get("name"), obj.get("address"), obj.get("company"))
         return obj
