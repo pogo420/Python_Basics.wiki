@@ -26,4 +26,5 @@
 ## Common flow of asyncio program
 * create tasks.
 * await results inside tasks, make sure of non blocking functions/module.
-* wait gather results when we need them.
+* await gather results when we need them.
+* check this [code](https://github.com/pogo420/Python_Basics/blob/master/AsyncIoDetails/async_intro.py) for basic understanding.
