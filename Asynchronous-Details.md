@@ -28,3 +28,10 @@
 * await results inside tasks, make sure of non blocking functions/module.
 * await gather results when we need them.
 * check this [code](https://github.com/pogo420/Python_Basics/blob/master/AsyncIoDetails/async_intro.py) for basic understanding.
+
+## How to wrap a blocking call into on blocking.
+* We get an event loop.
+* Use `run_in_executor` sending the blocking function as parameter.
+* `run_in_executor` returns a `awaitable` we can wait it.
+* If we have collection of `awaitable` we can gather them.
+* check this [code](https://github.com/pogo420/Python_Basics/blob/master/AsyncIoDetails/client.py) for details.
