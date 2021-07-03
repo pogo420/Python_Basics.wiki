@@ -1,5 +1,19 @@
 ## Why Asynchronous ?
 * To achieve non blocking operations with limited infra.
+	
+* Concurrency with multiprocess and multithreading has dependency on OS for management , creation and deletion.
+
+* Async uses single thread and event loop (for execution). Event loop is python specific and reduces dependency on OS.
+
+* Multiple threads are light weight than processes but they are not peanuts, they have a foot print. If number of threads increases we might get into memory issues.
+
+* These are two kind of multi tasking:
+   * preemptive multitasking: Tasks do not have control, os scheduler determine which tasks to run.
+   * Cooperative multitasking: Tasks are in control, when a task is holding CPU for long time, it removes the lock (Temporarily) for other tasks to pickup    	
+
+* Async uses cooperative multitasking.
+
+* For IO intensive operations async is more efficient than multi tasking.
 
 ## What is the main logic of asynchronous programming?
 * Do not block the CPU when not in use.
