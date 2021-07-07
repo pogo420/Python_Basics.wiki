@@ -7,8 +7,8 @@
 
 # GIL and MT
 * Global interpreter lock, is a mutex to thread synchronisation. Its used by python interpreter.
-* Whenever a task need to access python objects, that particular task have to acquire GIL lock in interpreter.
-* GIL will be realised when the task is complete/cancelled or IO.
+* Whenever a task need to access `python runtime`, that particular task have to acquire GIL lock in interpreter.
+* GIL will be realised when the task is complete/cancelled or for IO or `when python runtime is not used`.
 * Summary: Per interpreter ONLY ONE thread can acquire GIL.
 * If we are working with multi thread(MT) application, if all the threads are IO extensive, GIL won't be a critical issue.
 * Performance will deteriorate when threads are CPU heavy.
