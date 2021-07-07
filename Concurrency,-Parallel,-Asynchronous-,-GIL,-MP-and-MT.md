@@ -10,7 +10,7 @@
 * Whenever a task need to access `python runtime`, that particular task have to acquire GIL lock in interpreter.
 * GIL will be realised when the task is complete/cancelled or for IO or `when python runtime is not used`.
 * GIL will be acquired again before going on to execute further Python code.
-* Summary: Per interpreter ONLY ONE thread can acquire GIL, when it is using python runtime.
+* Summary: **Per interpreter ONLY ONE thread can acquire GIL, when the thread is using python runtime.**
 * If we are working with multi thread(MT) application, if all the threads are IO extensive, GIL won't be a critical issue.
 * Performance will deteriorate when threads are CPU heavy.
 * We can easily use thread pool api(concurrent.futures) for IO intensive multiple tasks.
