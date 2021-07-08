@@ -62,3 +62,5 @@ asyncio.set_event_loop(loop)
 ## Final comments:
 * When we use asyncio `queue`, it implies program is in stream mode. Batch is not feasible. Tune you code as producer consumer mode.
 * For batch mode: __Don't__ use `queue`. Rather: `create tasks` and `await gather` them.
+* For client and server: use `aiohttp`
+* for files io use: `aiofiles`
