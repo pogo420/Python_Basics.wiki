@@ -61,4 +61,4 @@ asyncio.set_event_loop(loop)
 ```
 ## Final comments:
 * When we use asyncio `queue`, it implies program is in stream mode. Batch is not feasible. Tune you code as producer consumer mode.
-* For batch mode: Done use `queue`, `create tasks` and `await gather` them.
+* For batch mode: __Don't__ use `queue`, `create tasks` and `await gather` them.
