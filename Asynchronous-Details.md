@@ -49,3 +49,14 @@
 * `run_in_executor` returns a `awaitable` we can wait it.
 * If we have collection of `awaitable` we can gather them.
 * check this [code](https://github.com/pogo420/Python_Basics/blob/master/AsyncIoDetails/client.py) for details.
+
+## uvloop
+* It's a third party event loop, it claims to be 2.4x faster.
+* How to use?
+   1. Approach: use `uvloop.install()` before `asyncio.run()`.
+   2. Approach: use following snippet, before asyncio any `run`
+```
+loop = uvloop.new_event_loop()
+asyncio.set_event_loop(loop)
+```
+
