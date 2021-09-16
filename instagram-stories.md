@@ -10,7 +10,8 @@ Pointers:
 * `Head` has pointers to internal functions like get, set, append(relevant to object) and GC information for garbage collection. 
 * In Linux there is a concept called `Copy on Write(CoW)`.
 * Whenever a Child process writes to a memory of parent. 
-* It gets a copy of that. So the overall memory increases. 
+* Child process gets a copy of that. So the overall memory increases. 
+* For read operations child process can share resources.
 * Issue: Drastic reduction of shared memory when forking was done.
 * In python there is an issue: __GC updates the head of a python object whenever we assign it. When we create a simple child process from parent. GC updates the head of all objects and CoW happens but in theory we are reading it. Forking the child processes is increasing the memory drastically.__
 
